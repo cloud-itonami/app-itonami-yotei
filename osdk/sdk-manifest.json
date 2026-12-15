@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yotei-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYotei",
+  "ontologySha256": "30cb49f6750965e4faf0be3914f535e6ba08a86e791a08f623d4374aa782eb48",
+  "ontologyMetadataSha256": "f39fc4c8ac90a87438f8fe54c2f144ef52dcc680dae8a7bfa5345172fdb8891f",
+  "sdkTreeSha256": "a39c7ba016b692514ad8a105d52729598be8bb374b700df492bcded6c44c6abe",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a124df3689dd794d33f37612c6e6b6381e8e67378acf015cce7f067a9615dc5e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9b6b8dfda40a6d434d18e8d091c88c6bde84d8f74b9fadd880fa94fd5667e922"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bbd920d0d780c2a15553fd97d78c63638356bbebe3eaa2a1cf8d7679bd15721f"
+    },
+    {
+      "path": "sdk/ontology/actions/cancelYoyakuBooking.ts",
+      "sha256": "d24599f61bc4e078362e3810f601fdc181caf32c41ec435c586d4d2c000cff3a"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmYoyakuBooking.ts",
+      "sha256": "1889878eafb0965e2092f2c52978f154fd5365299ed8f411664125775a322d6d"
+    },
+    {
+      "path": "sdk/ontology/actions/createYoyakuCalendar.ts",
+      "sha256": "4fe322de1e77f6cf27da0b2b8446fff4f7b73111925642ae606b5a417ce94844"
+    },
+    {
+      "path": "sdk/ontology/actions/grantDelegation.ts",
+      "sha256": "92dcc9ce7efe80c81d2fa179857d5b3d5c418273ecaff35912acd07ab52b9134"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeYoyakuBooking.ts",
+      "sha256": "a3de59589268fdff8c0b0a6dbede70013e7cce254406e2b58956dfbc8aa6f577"
+    },
+    {
+      "path": "sdk/ontology/actions/setAvailabilitySlot.ts",
+      "sha256": "89ddb4d16a88ebbafc855483f9ca1faadb0fa59b2da4968d4051b7b8a618233f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0e0d96a3edd6b19eb9e4148d66775513eaae19a23d987a96992db45749337c43"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c9d8bdd743813a3c96bcc11c24774dcfbbeec84c574125cc7fc4c61b3c23e211"
+    },
+    {
+      "path": "sdk/ontology/objects/AvailabilitySlot.ts",
+      "sha256": "5d374559f1c386e22dd4d950675db3d816566e9be7036d834ff01c40be7cef9d"
+    },
+    {
+      "path": "sdk/ontology/objects/DelegationGrant.ts",
+      "sha256": "83022af33a196e787f2dcd0b8c003641504eb7b7242fb82d9ab009bc5b124bd8"
+    },
+    {
+      "path": "sdk/ontology/objects/SeatAssignment.ts",
+      "sha256": "587b919e2e20483cf2c0998d98eee61ad94a5f6a488270c77f7b0348aeaced1e"
+    },
+    {
+      "path": "sdk/ontology/objects/YoyakuBooking.ts",
+      "sha256": "f5e98ad7ed66a63e85cbb2756af48d4e1c034923b3a7cdee21b78e510e2b2259"
+    },
+    {
+      "path": "sdk/ontology/objects/YoyakuCalendar.ts",
+      "sha256": "6517ef4cfd81d09cc3cdb4bf14ee287e7fb678c0683dbc98e2576a3d8ae96ce3"
+    },
+    {
+      "path": "sdk/ontology/objects/YoyakuEvent.ts",
+      "sha256": "1efadd647b1bafcc9755c0ca058d7342e271ceda036855d04d968114fa2cc23e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

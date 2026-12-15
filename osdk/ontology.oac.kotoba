@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-yotei
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.yoteiyoyakuscheduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-yotei")
+  (:iri-base "https://itonami.cloud/ns/yotei-yoyaku-scheduling#")
+
+  (class :yotei-yoyaku-scheduling/YoyakuCalendar
+    (:extends [:kotoba/Resource])
+    (:implements [:yotei-yoyaku-scheduling/DomainGovernedArtifact])
+    (:primary-key :yotei-yoyaku-scheduling/entityId)
+    (:required [:yotei-yoyaku-scheduling/entityId :yotei-yoyaku-scheduling/calendarDid :yotei-yoyaku-scheduling/displayName :yotei-yoyaku-scheduling/timezone :yotei-yoyaku-scheduling/isActive])
+    (:invariant "A booking may only transition from proposed to confirmed or proposed to cancelled; confirmed may only transition to cancelled.")
+    (:meaning "Governs the lifecycle transitions of a booking between proposed, confirmed, and cancelled states."))
+
+  (class :yotei-yoyaku-scheduling/YoyakuEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:yotei-yoyaku-scheduling/DomainGovernedArtifact])
+    (:primary-key :yotei-yoyaku-scheduling/entityId)
+    (:required [:yotei-yoyaku-scheduling/entityId :yotei-yoyaku-scheduling/title :yotei-yoyaku-scheduling/description :yotei-yoyaku-scheduling/startAt :yotei-yoyaku-scheduling/endAt :yotei-yoyaku-scheduling/status :yotei-yoyaku-scheduling/icalUid])
+    (:invariant "The count of confirmed bookings for any availability slot must never exceed its capacity property.")
+    (:meaning "Enforces that no booking can be confirmed when the seat or slot capacity is exceeded."))
+
+  (class :yotei-yoyaku-scheduling/YoyakuBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:yotei-yoyaku-scheduling/DomainGovernedArtifact])
+    (:primary-key :yotei-yoyaku-scheduling/entityId)
+    (:required [:yotei-yoyaku-scheduling/entityId :yotei-yoyaku-scheduling/bookerDid :yotei-yoyaku-scheduling/slotStart :yotei-yoyaku-scheduling/slotEnd :yotei-yoyaku-scheduling/state :yotei-yoyaku-scheduling/logSequence])
+    (:invariant "A grantee may only perform operations within the declared scope, and only when the grant is active and not expired.")
+    (:meaning "Validates that delegated operations respect the scope boundaries defined in the grant."))
+
+  (class :yotei-yoyaku-scheduling/AvailabilitySlot
+    (:extends [:kotoba/Resource])
+    (:implements [:yotei-yoyaku-scheduling/DomainGovernedArtifact])
+    (:primary-key :yotei-yoyaku-scheduling/entityId)
+    (:required [:yotei-yoyaku-scheduling/entityId :yotei-yoyaku-scheduling/opensAt :yotei-yoyaku-scheduling/closesAt :yotei-yoyaku-scheduling/capacity :yotei-yoyaku-scheduling/isBookable])
+    (:invariant "Write operations on a calendar require either the owner DID or an active delegation grant with write scope.")
+    (:meaning "Ensures that only the calendar owner (by DID) or a valid delegate can modify calendar resources."))
+
+  (class :yotei-yoyaku-scheduling/SeatAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:yotei-yoyaku-scheduling/DomainGovernedArtifact])
+    (:primary-key :yotei-yoyaku-scheduling/entityId)
+    (:required [:yotei-yoyaku-scheduling/entityId :yotei-yoyaku-scheduling/seatLabel :yotei-yoyaku-scheduling/rowNumber :yotei-yoyaku-scheduling/columnNumber :yotei-yoyaku-scheduling/isOccupied])
+    (:invariant "The KV mirror yoyaku-log:<did> must be a strict subset of the Durable Object log entries; divergence triggers a rebuild.")
+    (:meaning "Maintains consistency between the Durable Object log and the KV mirror for booking records."))
+
+  (class :yotei-yoyaku-scheduling/DelegationGrant
+    (:extends [:kotoba/Resource])
+    (:implements [:yotei-yoyaku-scheduling/DomainGovernedArtifact])
+    (:primary-key :yotei-yoyaku-scheduling/entityId)
+    (:required [:yotei-yoyaku-scheduling/entityId :yotei-yoyaku-scheduling/grantorDid :yotei-yoyaku-scheduling/granteeDid :yotei-yoyaku-scheduling/scope :yotei-yoyaku-scheduling/expiresAt :yotei-yoyaku-scheduling/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A permission grant allowing one DID to act on behalf of another for calendar operations."))
+
+  (relation :yotei-yoyaku-scheduling/calendarHasEvent
+    (:from :yotei-yoyaku-scheduling/YoyakuCalendar)
+    (:to :yotei-yoyaku-scheduling/YoyakuEvent)
+    (:foreign-key :yotei-yoyaku-scheduling/entityId))
+
+  (relation :yotei-yoyaku-scheduling/calendarHasAvailability
+    (:from :yotei-yoyaku-scheduling/YoyakuCalendar)
+    (:to :yotei-yoyaku-scheduling/AvailabilitySlot)
+    (:foreign-key :yotei-yoyaku-scheduling/entityId))
+
+  (relation :yotei-yoyaku-scheduling/bookingForEvent
+    (:from :yotei-yoyaku-scheduling/YoyakuBooking)
+    (:to :yotei-yoyaku-scheduling/YoyakuEvent)
+    (:foreign-key :yotei-yoyaku-scheduling/entityId))
+
+  (relation :yotei-yoyaku-scheduling/bookingOccupiesSeat
+    (:from :yotei-yoyaku-scheduling/YoyakuBooking)
+    (:to :yotei-yoyaku-scheduling/SeatAssignment)
+    (:foreign-key :yotei-yoyaku-scheduling/entityId))
+
+  (relation :yotei-yoyaku-scheduling/calendarDelegatesTo
+    (:from :yotei-yoyaku-scheduling/YoyakuCalendar)
+    (:to :yotei-yoyaku-scheduling/DelegationGrant)
+    (:foreign-key :yotei-yoyaku-scheduling/entityId))
+
+  (action :yotei-yoyaku-scheduling/create-yoyaku-calendar
+    (:target :yotei-yoyaku-scheduling/YoyakuCalendar)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new reservation calendar with a DID-derived KV key and initial timezone configuration."))
+
+  (action :yotei-yoyaku-scheduling/propose-yoyaku-booking
+    (:target :yotei-yoyaku-scheduling/YoyakuBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a booking proposal for a time slot, entering the booking state machine in the proposed state."))
+
+  (action :yotei-yoyaku-scheduling/confirm-yoyaku-booking
+    (:target :yotei-yoyaku-scheduling/YoyakuBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a proposed booking to confirmed state and writes to the yoyaku-log Durable Object."))
+
+  (action :yotei-yoyaku-scheduling/cancel-yoyaku-booking
+    (:target :yotei-yoyaku-scheduling/YoyakuBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cancels an existing booking and releases the associated seat assignment."))
+
+  (action :yotei-yoyaku-scheduling/set-availability-slot
+    (:target :yotei-yoyaku-scheduling/AvailabilitySlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates an availability slot on a calendar with specified capacity and time window."))
+
+  (action :yotei-yoyaku-scheduling/grant-delegation
+    (:target :yotei-yoyaku-scheduling/DelegationGrant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a delegation grant allowing another DID to perform operations on a calendar."))
+
+)
