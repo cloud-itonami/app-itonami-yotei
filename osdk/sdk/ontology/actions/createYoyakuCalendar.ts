@@ -17,6 +17,12 @@ export namespace createYoyakuCalendar {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,6 +65,18 @@ export namespace createYoyakuCalendar {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     timezone: {
       displayName: 'Timezone';
       multiplicity: false;
@@ -80,10 +98,12 @@ export namespace createYoyakuCalendar {
   };
 
   /**
-   * Creates a new reservation calendar with a DID-derived KV key and initial timezone configuration.
+   * Provisions a new calendar definition in KV under the calendar:<did> key with timezone and activation settings.
    */
   export interface Params {
     readonly calendarDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,6 +119,10 @@ export namespace createYoyakuCalendar {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly timezone: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -109,7 +133,7 @@ export namespace createYoyakuCalendar {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new reservation calendar with a DID-derived KV key and initial timezone configuration.
+     * Provisions a new calendar definition in KV under the calendar:<did> key with timezone and activation settings.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createYoyakuCalendar.Params,
@@ -124,13 +148,14 @@ export namespace createYoyakuCalendar {
 }
 
 /**
- * Creates a new reservation calendar with a DID-derived KV key and initial timezone configuration.
+ * Provisions a new calendar definition in KV under the calendar:<did> key with timezone and activation settings.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} calendarDid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -138,6 +163,8 @@ export namespace createYoyakuCalendar {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} timezone
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace createYoyakuCalendar {
 export interface createYoyakuCalendar extends ActionDefinition<createYoyakuCalendar.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createYoyakuCalendar';
-    description: 'Creates a new reservation calendar with a DID-derived KV key and initial timezone configuration.';
+    description: 'Provisions a new calendar definition in KV under the calendar:<did> key with timezone and activation settings.';
     displayName: 'Create Reservation Calendar';
     modifiedEntities: {
       YoyakuCalendar: {

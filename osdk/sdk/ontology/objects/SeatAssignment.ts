@@ -17,14 +17,16 @@ import type {
 
 export namespace SeatAssignment {
   export type PropertyKeys =
-    | 'columnNumber'
+    | 'assignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOccupied'
-    | 'rowNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'seatLabel'
     | 'updatedAt'
     | 'validationDigest';
@@ -37,9 +39,15 @@ export namespace SeatAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'ColumnNumber'
+     *   display name: 'AssignedAt'
      */
-    readonly columnNumber: $PropType['integer'] | undefined;
+    readonly assignedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +87,15 @@ export namespace SeatAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'RowNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rowNumber: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface SeatAssignment extends $ObjectTypeDefinition {
     strictProps: SeatAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SeatAssignment';
-    description: "A physical or virtual seat assigned to a booking within a calendar's capacity.";
+    description: 'A physical or logical seat allocation within a confirmed booking, managed by the seat.kotoba module.';
     displayName: 'Seat Assignment';
     icon: {
       type: 'blueprint';
@@ -139,10 +153,10 @@ export interface SeatAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       booking: $ObjectMetadata.Link<YoyakuBooking, false>;
@@ -154,9 +168,15 @@ export interface SeatAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ColumnNumber'
+       *   display name: 'AssignedAt'
        */
-      columnNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +216,15 @@ export interface SeatAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RowNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      rowNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

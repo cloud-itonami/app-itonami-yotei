@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { YoyakuCalendar } from './YoyakuCalendar.js';
-import type { YoyakuBooking } from './YoyakuBooking.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,39 @@ import type {
 
 export namespace YoyakuEvent {
   export type PropertyKeys =
+    | 'attendeeCount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'description'
     | 'egressPermitted'
-    | 'endAt'
     | 'entityId'
+    | 'eventEnd'
+    | 'eventStart'
+    | 'eventTitle'
     | 'executionMode'
     | 'governanceStatus'
-    | 'icalUid'
-    | 'startAt'
-    | 'status'
-    | 'title'
+    | 'isRecurring'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly calendar: $SingleLinkAccessor<YoyakuCalendar>;
-    readonly event: $SingleLinkAccessor<YoyakuBooking>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttendeeCount'
+     */
+    readonly attendeeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,27 +59,33 @@ export namespace YoyakuEvent {
     /**
      *   property status: active
      *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EndAt'
-     */
-    readonly endAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EventEnd'
+     */
+    readonly eventEnd: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EventStart'
+     */
+    readonly eventStart: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EventTitle'
+     */
+    readonly eventTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +101,21 @@ export namespace YoyakuEvent {
     /**
      *   property status: active
      *
-     *   display name: 'IcalUid'
+     *   display name: 'IsRecurring'
      */
-    readonly icalUid: $PropType['string'] | undefined;
+    readonly isRecurring: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Title'
-     */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +158,8 @@ export interface YoyakuEvent extends $ObjectTypeDefinition {
     strictProps: YoyakuEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YoyakuEvent';
-    description: 'An event on a calendar that may have attendees and RSVP status.';
-    displayName: 'Scheduled Event';
+    description: 'A scheduled event on a calendar that may have associated bookings, modeled after the calendar event/attendee/RSVP structure from the shared calendar library.';
+    displayName: 'Reservation Event';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +167,30 @@ export interface YoyakuEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       calendar: $ObjectMetadata.Link<YoyakuCalendar, false>;
-      event: $ObjectMetadata.Link<YoyakuBooking, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttendeeCount'
+       */
+      attendeeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,27 +200,33 @@ export interface YoyakuEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EndAt'
-       */
-      endAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EventEnd'
+       */
+      eventEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EventStart'
+       */
+      eventStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EventTitle'
+       */
+      eventTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +242,21 @@ export interface YoyakuEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IcalUid'
+       *   display name: 'IsRecurring'
        */
-      icalUid: $PropertyDef<'string', 'nullable', 'single'>;
+      isRecurring: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartAt'
+       *   display name: 'OntologyVerificationState'
        */
-      startAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Title'
-       */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

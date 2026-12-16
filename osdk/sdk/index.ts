@@ -14,6 +14,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AvailabilitySlot,
   DelegationGrant,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SeatAssignment,
   YoyakuBooking,
   YoyakuCalendar,
