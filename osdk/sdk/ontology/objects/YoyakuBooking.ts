@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YoyakuEvent } from './YoyakuEvent.js';
+import type { AvailabilitySlot } from './AvailabilitySlot.js';
 import type { SeatAssignment } from './SeatAssignment.js';
+import type { DelegationGrant } from './DelegationGrant.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +19,53 @@ import type {
 
 export namespace YoyakuBooking {
   export type PropertyKeys =
-    | 'bookerDid'
+    | 'bookingDid'
+    | 'cancelledAt'
+    | 'canonicalTargetId'
+    | 'confirmedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'logSequence'
-    | 'slotEnd'
-    | 'slotStart'
-    | 'state'
+    | 'ontologyVerificationState'
+    | 'proposedAt'
+    | 'repositoryAnchorId'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bookings: YoyakuEvent.ObjectSet;
-    readonly seatAssignments: SeatAssignment.ObjectSet;
+    readonly delegations: DelegationGrant.ObjectSet;
+    readonly seats: SeatAssignment.ObjectSet;
+    readonly slot: $SingleLinkAccessor<AvailabilitySlot>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BookerDid'
+     *   display name: 'BookingDid'
      */
-    readonly bookerDid: $PropType['string'] | undefined;
+    readonly bookingDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CancelledAt'
+     */
+    readonly cancelledAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfirmedAt'
+     */
+    readonly confirmedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +99,27 @@ export namespace YoyakuBooking {
     /**
      *   property status: active
      *
-     *   display name: 'LogSequence'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly logSequence: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotEnd'
+     *   display name: 'ProposedAt'
      */
-    readonly slotEnd: $PropType['timestamp'] | undefined;
+    readonly proposedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlotStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slotStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'State'
+     *   display name: 'Status'
      */
-    readonly state: $PropType['string'] | undefined;
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +162,8 @@ export interface YoyakuBooking extends $ObjectTypeDefinition {
     strictProps: YoyakuBooking.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YoyakuBooking';
-    description: 'A booking record linking a person to a time slot on a calendar, managed via the Durable Object log.';
-    displayName: 'Reservation Record';
+    description: 'A confirmed or proposed reservation linking a visitor to a specific time slot on a calendar, tracked through a state machine from propose through confirm to cancel.';
+    displayName: 'Reservation Booking';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +171,15 @@ export interface YoyakuBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bookings: $ObjectMetadata.Link<YoyakuEvent, true>;
-      seatAssignments: $ObjectMetadata.Link<SeatAssignment, true>;
+      delegations: $ObjectMetadata.Link<DelegationGrant, true>;
+      seats: $ObjectMetadata.Link<SeatAssignment, true>;
+      slot: $ObjectMetadata.Link<AvailabilitySlot, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +188,27 @@ export interface YoyakuBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BookerDid'
+       *   display name: 'BookingDid'
        */
-      bookerDid: $PropertyDef<'string', 'nullable', 'single'>;
+      bookingDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CancelledAt'
+       */
+      cancelledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfirmedAt'
+       */
+      confirmedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +242,27 @@ export interface YoyakuBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogSequence'
+       *   display name: 'OntologyVerificationState'
        */
-      logSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotEnd'
+       *   display name: 'ProposedAt'
        */
-      slotEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlotStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      slotStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'State'
+       *   display name: 'Status'
        */
-      state: $PropertyDef<'string', 'nullable', 'single'>;
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

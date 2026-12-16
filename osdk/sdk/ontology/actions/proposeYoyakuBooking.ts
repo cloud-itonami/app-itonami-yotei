@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace proposeYoyakuBooking {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bookerDid: {
-      displayName: 'BookerDid';
+    bookingDid: {
+      displayName: 'BookingDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    cancelledAt: {
+      displayName: 'CancelledAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confirmedAt: {
+      displayName: 'ConfirmedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,28 +65,28 @@ export namespace proposeYoyakuBooking {
       nullable: false;
       type: 'string';
     };
-    logSequence: {
-      displayName: 'LogSequence';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    slotEnd: {
-      displayName: 'SlotEnd';
+    proposedAt: {
+      displayName: 'ProposedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    slotStart: {
-      displayName: 'SlotStart';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    state: {
-      displayName: 'State';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,16 @@ export namespace proposeYoyakuBooking {
   };
 
   /**
-   * Submits a booking proposal for a time slot, entering the booking state machine in the proposed state.
+   * Creates a new booking in proposed state for a given availability slot, validating capacity and time constraints before admission.
    */
   export interface Params {
-    readonly bookerDid: ActionParam.PrimitiveType<'string'>;
+    readonly bookingDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly cancelledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confirmedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +125,13 @@ export namespace proposeYoyakuBooking {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly logSequence?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly slotEnd: ActionParam.PrimitiveType<'timestamp'>;
+    readonly proposedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly slotStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly state?: ActionParam.PrimitiveType<'string'> | null;
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace proposeYoyakuBooking {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits a booking proposal for a time slot, entering the booking state machine in the proposed state.
+     * Creates a new booking in proposed state for a given availability slot, validating capacity and time constraints before admission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: proposeYoyakuBooking.Params,
@@ -132,29 +156,32 @@ export namespace proposeYoyakuBooking {
 }
 
 /**
- * Submits a booking proposal for a time slot, entering the booking state machine in the proposed state.
+ * Creates a new booking in proposed state for a given availability slot, validating capacity and time constraints before admission.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bookerDid
+ * @param {ActionParam.PrimitiveType<"string">} bookingDid
+ * @param {ActionParam.PrimitiveType<"timestamp">} [cancelledAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [confirmedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [logSequence]
- * @param {ActionParam.PrimitiveType<"timestamp">} slotEnd
- * @param {ActionParam.PrimitiveType<"timestamp">} slotStart
- * @param {ActionParam.PrimitiveType<"string">} [state]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} proposedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface proposeYoyakuBooking extends ActionDefinition<proposeYoyakuBooking.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'proposeYoyakuBooking';
-    description: 'Submits a booking proposal for a time slot, entering the booking state machine in the proposed state.';
+    description: 'Creates a new booking in proposed state for a given availability slot, validating capacity and time constraints before admission.';
     displayName: 'Propose Reservation';
     modifiedEntities: {
       YoyakuBooking: {

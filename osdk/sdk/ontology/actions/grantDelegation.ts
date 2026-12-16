@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace grantDelegation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    delegateDid: {
+      displayName: 'DelegateDid';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,11 +59,11 @@ export namespace grantDelegation {
       nullable: false;
       type: 'string';
     };
-    granteeDid: {
-      displayName: 'GranteeDid';
+    grantedAt: {
+      displayName: 'GrantedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     grantorDid: {
       displayName: 'GrantorDid';
@@ -65,10 +77,16 @@ export namespace grantDelegation {
       nullable: true;
       type: 'boolean';
     };
-    scope: {
-      displayName: 'Scope';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,14 @@ export namespace grantDelegation {
   };
 
   /**
-   * Issues a delegation grant allowing another DID to perform operations on a calendar.
+   * Issues a time-bounded delegation allowing a delegate to manage bookings on behalf of the grantor.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly delegateDid: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +123,15 @@ export namespace grantDelegation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly granteeDid: ActionParam.PrimitiveType<'string'>;
+    readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly grantorDid: ActionParam.PrimitiveType<'string'>;
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly scope: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace grantDelegation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a delegation grant allowing another DID to perform operations on a calendar.
+     * Issues a time-bounded delegation allowing a delegate to manage bookings on behalf of the grantor.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: grantDelegation.Params,
@@ -132,29 +156,32 @@ export namespace grantDelegation {
 }
 
 /**
- * Issues a delegation grant allowing another DID to perform operations on a calendar.
+ * Issues a time-bounded delegation allowing a delegate to manage bookings on behalf of the grantor.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} delegateDid
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} granteeDid
+ * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
  * @param {ActionParam.PrimitiveType<"string">} grantorDid
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} scope
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface grantDelegation extends ActionDefinition<grantDelegation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'grantDelegation';
-    description: 'Issues a delegation grant allowing another DID to perform operations on a calendar.';
+    description: 'Issues a time-bounded delegation allowing a delegate to manage bookings on behalf of the grantor.';
     displayName: 'Grant Delegation';
     modifiedEntities: {
       DelegationGrant: {

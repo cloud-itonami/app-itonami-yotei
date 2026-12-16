@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yotei-v1",
   "ontologyApiName": "cloudItonamiAppItonamiYotei",
-  "ontologySha256": "30cb49f6750965e4faf0be3914f535e6ba08a86e791a08f623d4374aa782eb48",
-  "ontologyMetadataSha256": "f39fc4c8ac90a87438f8fe54c2f144ef52dcc680dae8a7bfa5345172fdb8891f",
-  "sdkTreeSha256": "a39c7ba016b692514ad8a105d52729598be8bb374b700df492bcded6c44c6abe",
-  "fileCount": 20,
+  "ontologySha256": "58b3d21a456ff2504467e8edf104b9d99214e70609ad0f94151d83bb8af380e3",
+  "ontologyMetadataSha256": "1b1f8ca1ebef6385bfa21254706aa5ff968c72e0209361c9fd257429ecd87c55",
+  "sdkTreeSha256": "a1a45bc8dbdc2c0252e3b6f836b054db5616f59ecc12b7c82ea18e8da812b542",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "a124df3689dd794d33f37612c6e6b6381e8e67378acf015cce7f067a9615dc5e"
+      "sha256": "f2ed4f2aba66c157f19d75d38a1c9578b1c6e40a67e3c630fab372d9d656a69a"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "9b6b8dfda40a6d434d18e8d091c88c6bde84d8f74b9fadd880fa94fd5667e922"
+      "sha256": "b95f8c998a257bfc00a8ef51c180211ef13fdf56c4974c550371b2ff8fb133b1"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/cancelYoyakuBooking.ts",
-      "sha256": "d24599f61bc4e078362e3810f601fdc181caf32c41ec435c586d4d2c000cff3a"
+      "sha256": "a16ccdc41b86739c1f49c7ce4ee2f446cec6e488508fb9c48640065a59c5d2d5"
     },
     {
       "path": "sdk/ontology/actions/confirmYoyakuBooking.ts",
-      "sha256": "1889878eafb0965e2092f2c52978f154fd5365299ed8f411664125775a322d6d"
+      "sha256": "36ae106b6d1bb9723dc019d037de44a4b307d15a9606726d1c0628e610dac1e2"
     },
     {
       "path": "sdk/ontology/actions/createYoyakuCalendar.ts",
-      "sha256": "4fe322de1e77f6cf27da0b2b8446fff4f7b73111925642ae606b5a417ce94844"
+      "sha256": "16400fca93536dc7d0f5efb825b5b74cbd76cf3840dddeb69a6f4af40ef650ac"
     },
     {
       "path": "sdk/ontology/actions/grantDelegation.ts",
-      "sha256": "92dcc9ce7efe80c81d2fa179857d5b3d5c418273ecaff35912acd07ab52b9134"
+      "sha256": "586cf2c6d3775186175f7a97af64ea91921aabca2d87b591bb366c34cc90ce6a"
     },
     {
       "path": "sdk/ontology/actions/proposeYoyakuBooking.ts",
-      "sha256": "a3de59589268fdff8c0b0a6dbede70013e7cce254406e2b58956dfbc8aa6f577"
+      "sha256": "d8eadef970756776e9e276196461a85753a4a49b064855b67568f80630cb66af"
     },
     {
       "path": "sdk/ontology/actions/setAvailabilitySlot.ts",
-      "sha256": "89ddb4d16a88ebbafc855483f9ca1faadb0fa59b2da4968d4051b7b8a618233f"
+      "sha256": "d7ffce511cbb77b318703ceaa2fcfc3d299189ffdd24b9ed32d6589bb2c5f737"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "0e0d96a3edd6b19eb9e4148d66775513eaae19a23d987a96992db45749337c43"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "c9d8bdd743813a3c96bcc11c24774dcfbbeec84c574125cc7fc4c61b3c23e211"
+      "sha256": "45292847afed59892fcd61efed6ad386ed4b0a0954d81c8d4116cbeb92d6392e"
     },
     {
       "path": "sdk/ontology/objects/AvailabilitySlot.ts",
-      "sha256": "5d374559f1c386e22dd4d950675db3d816566e9be7036d834ff01c40be7cef9d"
+      "sha256": "eae8f3debd1a2d62bf5d58bdb4233957464da2e63666c3cf32176d26ae8f14d3"
     },
     {
       "path": "sdk/ontology/objects/DelegationGrant.ts",
-      "sha256": "83022af33a196e787f2dcd0b8c003641504eb7b7242fb82d9ab009bc5b124bd8"
+      "sha256": "ee53f308ca33d1e9ce1711220167533edb598fa80f7648b3d8c9de24ad661a75"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "89b4aa63d90e7748b5e9a38462ea59976e3324ec7a3792fc472fdb6a33cdb827"
     },
     {
       "path": "sdk/ontology/objects/SeatAssignment.ts",
-      "sha256": "587b919e2e20483cf2c0998d98eee61ad94a5f6a488270c77f7b0348aeaced1e"
+      "sha256": "3f51630ef50ce6e654ee32f747ff49fbdc2bf67dac926e1e55f0af5e83df4068"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "b2eb29a94588d689c25a4fcbf8346c8e65b772f1cc5e59c0c2ad297e2129c0f3"
     },
     {
       "path": "sdk/ontology/objects/YoyakuBooking.ts",
-      "sha256": "f5e98ad7ed66a63e85cbb2756af48d4e1c034923b3a7cdee21b78e510e2b2259"
+      "sha256": "28be770eaf4ee5b82dad732dd4d7a0666da3af3783e935091d35af7291d59905"
     },
     {
       "path": "sdk/ontology/objects/YoyakuCalendar.ts",
-      "sha256": "6517ef4cfd81d09cc3cdb4bf14ee287e7fb678c0683dbc98e2576a3d8ae96ce3"
+      "sha256": "05e00e3d797c3c3a93b28d2d529c71d7df460685c654e1180c5e806938fdff02"
     },
     {
       "path": "sdk/ontology/objects/YoyakuEvent.ts",
-      "sha256": "1efadd647b1bafcc9755c0ca058d7342e271ceda036855d04d968114fa2cc23e"
+      "sha256": "7aebb10d758df597bdabd92db25cfc3884d934966060b6ecaf75d3bec2f75082"
     },
     {
       "path": "sdk/ontology/queries.ts",

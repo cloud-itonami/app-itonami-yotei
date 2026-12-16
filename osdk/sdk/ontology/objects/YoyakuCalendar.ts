@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YoyakuEvent } from './YoyakuEvent.js';
 import type { AvailabilitySlot } from './AvailabilitySlot.js';
-import type { DelegationGrant } from './DelegationGrant.js';
+import type { YoyakuEvent } from './YoyakuEvent.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +21,7 @@ import type {
 export namespace YoyakuCalendar {
   export type PropertyKeys =
     | 'calendarDid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
@@ -27,14 +29,17 @@ export namespace YoyakuCalendar {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'timezone'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly availabilitySlots: AvailabilitySlot.ObjectSet;
-    readonly delegationGrants: DelegationGrant.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly events: YoyakuEvent.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly slots: AvailabilitySlot.ObjectSet;
   }
 
   export interface Props {
@@ -44,6 +49,12 @@ export namespace YoyakuCalendar {
      *   display name: 'CalendarDid'
      */
     readonly calendarDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,6 +97,18 @@ export namespace YoyakuCalendar {
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +157,7 @@ export interface YoyakuCalendar extends $ObjectTypeDefinition {
     strictProps: YoyakuCalendar.StrictProps;
     requiredProps: 'entityId';
     apiName: 'YoyakuCalendar';
-    description: 'A calendar owned by a DID that holds events and bookings for a specific venue or service.';
+    description: 'A calendar definition stored in KV under the calendar:<did> key, governing which events and bookings may be created for a given DID identity.';
     displayName: 'Reservation Calendar';
     icon: {
       type: 'blueprint';
@@ -143,15 +166,16 @@ export interface YoyakuCalendar extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      availabilitySlots: $ObjectMetadata.Link<AvailabilitySlot, true>;
-      delegationGrants: $ObjectMetadata.Link<DelegationGrant, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       events: $ObjectMetadata.Link<YoyakuEvent, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      slots: $ObjectMetadata.Link<AvailabilitySlot, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,6 +187,12 @@ export interface YoyakuCalendar extends $ObjectTypeDefinition {
        *   display name: 'CalendarDid'
        */
       calendarDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +235,18 @@ export interface YoyakuCalendar extends $ObjectTypeDefinition {
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

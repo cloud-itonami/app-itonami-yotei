@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { YoyakuCalendar } from './YoyakuCalendar.js';
+import type { YoyakuBooking } from './YoyakuBooking.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,19 +18,23 @@ import type {
 
 export namespace AvailabilitySlot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capacity'
-    | 'closesAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBookable'
-    | 'opensAt'
+    | 'isBooked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'slotEnd'
+    | 'slotStart'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly bookings: YoyakuBooking.ObjectSet;
     readonly calendar: $SingleLinkAccessor<YoyakuCalendar>;
   }
 
@@ -37,15 +42,15 @@ export namespace AvailabilitySlot {
     /**
      *   property status: active
      *
-     *   display name: 'Capacity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacity: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClosesAt'
+     *   display name: 'Capacity'
      */
-    readonly closesAt: $PropType['timestamp'] | undefined;
+    readonly capacity: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +84,33 @@ export namespace AvailabilitySlot {
     /**
      *   property status: active
      *
-     *   display name: 'IsBookable'
+     *   display name: 'IsBooked'
      */
-    readonly isBookable: $PropType['boolean'] | undefined;
+    readonly isBooked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpensAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly opensAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SlotEnd'
+     */
+    readonly slotEnd: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SlotStart'
+     */
+    readonly slotStart: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface AvailabilitySlot extends $ObjectTypeDefinition {
     strictProps: AvailabilitySlot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AvailabilitySlot';
-    description: 'A time window during which a calendar accepts new reservations.';
+    description: 'A time window on a calendar that is open for booking, computed from the busy schedule and configurable availability rules.';
     displayName: 'Availability Slot';
     icon: {
       type: 'blueprint';
@@ -139,12 +162,13 @@ export interface AvailabilitySlot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      bookings: $ObjectMetadata.Link<YoyakuBooking, true>;
       calendar: $ObjectMetadata.Link<YoyakuCalendar, false>;
     };
     pluralDisplayName: '';
@@ -154,15 +178,15 @@ export interface AvailabilitySlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Capacity'
+       *   display name: 'CanonicalTargetId'
        */
-      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClosesAt'
+       *   display name: 'Capacity'
        */
-      closesAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +220,33 @@ export interface AvailabilitySlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBookable'
+       *   display name: 'IsBooked'
        */
-      isBookable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBooked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpensAt'
+       *   display name: 'OntologyVerificationState'
        */
-      opensAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SlotEnd'
+       */
+      slotEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SlotStart'
+       */
+      slotStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

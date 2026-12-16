@@ -2,7 +2,7 @@
   "actionTypes": {
     "cancel-yoyaku-booking": {
       "apiName": "cancel-yoyaku-booking",
-      "description": "Cancels an existing booking and releases the associated seat assignment.",
+      "description": "Cancels an active booking, releasing the seat assignment and restoring slot capacity.",
       "displayName": "Cancel Reservation",
       "operations": [
         {
@@ -11,13 +11,40 @@
         }
       ],
       "parameters": {
-        "bookerDid": {
+        "bookingDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BookerDid",
+          "displayName": "BookingDid",
           "required": true,
+          "typeClasses": []
+        },
+        "cancelledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CancelledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confirmedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConfirmedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -109,40 +136,40 @@
             }
           }
         },
-        "logSequence": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LogSequence",
-          "required": false,
-          "typeClasses": []
-        },
-        "slotEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SlotEnd",
-          "required": true,
-          "typeClasses": []
-        },
-        "slotStart": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SlotStart",
-          "required": true,
-          "typeClasses": []
-        },
-        "state": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "proposedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "confirm-yoyaku-booking": {
       "apiName": "confirm-yoyaku-booking",
-      "description": "Transitions a proposed booking to confirmed state and writes to the yoyaku-log Durable Object.",
+      "description": "Transitions a proposed booking to confirmed state, assigning a seat and updating the slot's booked count.",
       "displayName": "Confirm Reservation",
       "operations": [
         {
@@ -178,13 +205,40 @@
         }
       ],
       "parameters": {
-        "bookerDid": {
+        "bookingDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BookerDid",
+          "displayName": "BookingDid",
           "required": true,
+          "typeClasses": []
+        },
+        "cancelledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CancelledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confirmedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConfirmedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -276,40 +330,40 @@
             }
           }
         },
-        "logSequence": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LogSequence",
-          "required": false,
-          "typeClasses": []
-        },
-        "slotEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SlotEnd",
-          "required": true,
-          "typeClasses": []
-        },
-        "slotStart": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SlotStart",
-          "required": true,
-          "typeClasses": []
-        },
-        "state": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "proposedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +390,7 @@
     },
     "create-yoyaku-calendar": {
       "apiName": "create-yoyaku-calendar",
-      "description": "Creates a new reservation calendar with a DID-derived KV key and initial timezone configuration.",
+      "description": "Provisions a new calendar definition in KV under the calendar:<did> key with timezone and activation settings.",
       "displayName": "Create Reservation Calendar",
       "operations": [
         {
@@ -352,6 +406,15 @@
           "description": "",
           "displayName": "CalendarDid",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -461,6 +524,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "timezone": {
           "dataType": {
             "type": "string"
@@ -494,7 +575,7 @@
     },
     "grant-delegation": {
       "apiName": "grant-delegation",
-      "description": "Issues a delegation grant allowing another DID to perform operations on a calendar.",
+      "description": "Issues a time-bounded delegation allowing a delegate to manage bookings on behalf of the grantor.",
       "displayName": "Grant Delegation",
       "operations": [
         {
@@ -503,12 +584,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "delegateDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DelegateDid",
           "required": true,
           "typeClasses": []
         },
@@ -601,12 +700,12 @@
             }
           }
         },
-        "granteeDid": {
+        "grantedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "GranteeDid",
+          "displayName": "GrantedAt",
           "required": true,
           "typeClasses": []
         },
@@ -628,13 +727,22 @@
           "required": false,
           "typeClasses": []
         },
-        "scope": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Scope",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +769,7 @@
     },
     "propose-yoyaku-booking": {
       "apiName": "propose-yoyaku-booking",
-      "description": "Submits a booking proposal for a time slot, entering the booking state machine in the proposed state.",
+      "description": "Creates a new booking in proposed state for a given availability slot, validating capacity and time constraints before admission.",
       "displayName": "Propose Reservation",
       "operations": [
         {
@@ -670,13 +778,40 @@
         }
       ],
       "parameters": {
-        "bookerDid": {
+        "bookingDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BookerDid",
+          "displayName": "BookingDid",
           "required": true,
+          "typeClasses": []
+        },
+        "cancelledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CancelledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confirmedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ConfirmedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -768,40 +903,40 @@
             }
           }
         },
-        "logSequence": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LogSequence",
-          "required": false,
-          "typeClasses": []
-        },
-        "slotEnd": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SlotEnd",
-          "required": true,
-          "typeClasses": []
-        },
-        "slotStart": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SlotStart",
-          "required": true,
-          "typeClasses": []
-        },
-        "state": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "State",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "proposedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -828,7 +963,7 @@
     },
     "set-availability-slot": {
       "apiName": "set-availability-slot",
-      "description": "Creates or updates an availability slot on a calendar with specified capacity and time window.",
+      "description": "Creates or updates an availability slot on a calendar, defining the time window and maximum capacity for new bookings.",
       "displayName": "Set Availability Slot",
       "operations": [
         {
@@ -837,21 +972,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capacity": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "Capacity",
-          "required": true,
-          "typeClasses": []
-        },
-        "closesAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ClosesAt",
           "required": true,
           "typeClasses": []
         },
@@ -944,21 +1079,48 @@
             }
           }
         },
-        "isBookable": {
+        "isBooked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsBookable",
+          "displayName": "IsBooked",
           "required": false,
           "typeClasses": []
         },
-        "opensAt": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "slotEnd": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "OpensAt",
+          "displayName": "SlotEnd",
+          "required": true,
+          "typeClasses": []
+        },
+        "slotStart": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SlotStart",
           "required": true,
           "typeClasses": []
         },
@@ -987,117 +1149,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yotei under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AvailabilitySlot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1110,8 +1264,16 @@
           "cardinality": "ONE",
           "displayName": "calendar",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YoyakuCalendar.calendar-has-availability.AvailabilitySlot",
+          "linkTypeRid": "ri.YoyakuCalendar.calendar-has-slot.AvailabilitySlot",
           "objectTypeApiName": "YoyakuCalendar",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "bookings",
+          "cardinality": "MANY",
+          "displayName": "bookings",
+          "linkTypeRid": "ri.AvailabilitySlot.slot-has-booking.YoyakuBooking",
+          "objectTypeApiName": "YoyakuBooking",
           "status": "ACTIVE"
         }
       ],
@@ -1119,7 +1281,7 @@
         "aliases": [],
         "apiName": "AvailabilitySlot",
         "datasources": [],
-        "description": "A time window during which a calendar accepts new reservations.",
+        "description": "A time window on a calendar that is open for booking, computed from the busy schedule and configurable availability rules.",
         "displayName": "Availability Slot",
         "icon": {
           "color": "#2D72D2",
@@ -1129,24 +1291,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capacity": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "Capacity",
-            "rid": "ri.AvailabilitySlot.capacity",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AvailabilitySlot.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "closesAt": {
+          "capacity": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "ClosesAt",
-            "rid": "ri.AvailabilitySlot.closesAt",
+            "displayName": "Capacity",
+            "rid": "ri.AvailabilitySlot.capacity",
             "status": {
               "type": "active"
             },
@@ -1213,24 +1375,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isBookable": {
+          "isBooked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsBookable",
-            "rid": "ri.AvailabilitySlot.isBookable",
+            "displayName": "IsBooked",
+            "rid": "ri.AvailabilitySlot.isBooked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "opensAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AvailabilitySlot.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AvailabilitySlot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "slotEnd": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "OpensAt",
-            "rid": "ri.AvailabilitySlot.opensAt",
+            "displayName": "SlotEnd",
+            "rid": "ri.AvailabilitySlot.slotEnd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "slotStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SlotStart",
+            "rid": "ri.AvailabilitySlot.slotStart",
             "status": {
               "type": "active"
             },
@@ -1271,7 +1469,7 @@
     "DelegationGrant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1280,12 +1478,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "calendar",
+          "apiName": "booking",
           "cardinality": "ONE",
-          "displayName": "calendar",
+          "displayName": "booking",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YoyakuCalendar.calendar-delegates-to.DelegationGrant",
-          "objectTypeApiName": "YoyakuCalendar",
+          "linkTypeRid": "ri.YoyakuBooking.grantor-delegates-to.DelegationGrant",
+          "objectTypeApiName": "YoyakuBooking",
           "status": "ACTIVE"
         }
       ],
@@ -1293,7 +1491,7 @@
         "aliases": [],
         "apiName": "DelegationGrant",
         "datasources": [],
-        "description": "A permission grant allowing one DID to act on behalf of another for calendar operations.",
+        "description": "An authorization record granting a delegate the ability to act on behalf of the grantor for booking operations, managed by delegation.kotoba.",
         "displayName": "Delegation Grant",
         "icon": {
           "color": "#2D72D2",
@@ -1303,12 +1501,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DelegationGrant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DelegationGrant.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "delegateDid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DelegateDid",
+            "rid": "ri.DelegationGrant.delegateDid",
             "status": {
               "type": "active"
             },
@@ -1375,12 +1597,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "granteeDid": {
+          "grantedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "GranteeDid",
-            "rid": "ri.DelegationGrant.granteeDid",
+            "displayName": "GrantedAt",
+            "rid": "ri.DelegationGrant.grantedAt",
             "status": {
               "type": "active"
             },
@@ -1411,12 +1633,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scope": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Scope",
-            "rid": "ri.DelegationGrant.scope",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DelegationGrant.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DelegationGrant.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1457,7 +1691,7 @@
     "SeatAssignment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1470,7 +1704,7 @@
           "cardinality": "ONE",
           "displayName": "booking",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YoyakuBooking.booking-occupies-seat.SeatAssignment",
+          "linkTypeRid": "ri.YoyakuBooking.booking-has-seat.SeatAssignment",
           "objectTypeApiName": "YoyakuBooking",
           "status": "ACTIVE"
         }
@@ -1479,7 +1713,7 @@
         "aliases": [],
         "apiName": "SeatAssignment",
         "datasources": [],
-        "description": "A physical or virtual seat assigned to a booking within a calendar's capacity.",
+        "description": "A physical or logical seat allocation within a confirmed booking, managed by the seat.kotoba module.",
         "displayName": "Seat Assignment",
         "icon": {
           "color": "#2D72D2",
@@ -1489,12 +1723,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "columnNumber": {
+          "assignedAt": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "ColumnNumber",
-            "rid": "ri.SeatAssignment.columnNumber",
+            "displayName": "AssignedAt",
+            "rid": "ri.SeatAssignment.assignedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeatAssignment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1573,12 +1819,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rowNumber": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "RowNumber",
-            "rid": "ri.SeatAssignment.rowNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeatAssignment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeatAssignment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1631,7 +1889,7 @@
     "YoyakuBooking": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1640,19 +1898,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "bookings",
-          "cardinality": "MANY",
-          "displayName": "bookings",
-          "linkTypeRid": "ri.YoyakuBooking.booking-for-event.YoyakuEvent",
-          "objectTypeApiName": "YoyakuEvent",
+          "apiName": "slot",
+          "cardinality": "ONE",
+          "displayName": "slot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AvailabilitySlot.slot-has-booking.YoyakuBooking",
+          "objectTypeApiName": "AvailabilitySlot",
           "status": "ACTIVE"
         },
         {
-          "apiName": "seatAssignments",
+          "apiName": "seats",
           "cardinality": "MANY",
-          "displayName": "seatAssignments",
-          "linkTypeRid": "ri.YoyakuBooking.booking-occupies-seat.SeatAssignment",
+          "displayName": "seats",
+          "linkTypeRid": "ri.YoyakuBooking.booking-has-seat.SeatAssignment",
           "objectTypeApiName": "SeatAssignment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "delegations",
+          "cardinality": "MANY",
+          "displayName": "delegations",
+          "linkTypeRid": "ri.YoyakuBooking.grantor-delegates-to.DelegationGrant",
+          "objectTypeApiName": "DelegationGrant",
           "status": "ACTIVE"
         }
       ],
@@ -1660,8 +1927,8 @@
         "aliases": [],
         "apiName": "YoyakuBooking",
         "datasources": [],
-        "description": "A booking record linking a person to a time slot on a calendar, managed via the Durable Object log.",
-        "displayName": "Reservation Record",
+        "description": "A confirmed or proposed reservation linking a visitor to a specific time slot on a calendar, tracked through a state machine from propose through confirm to cancel.",
+        "displayName": "Reservation Booking",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1670,12 +1937,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bookerDid": {
+          "bookingDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BookerDid",
-            "rid": "ri.YoyakuBooking.bookerDid",
+            "displayName": "BookingDid",
+            "rid": "ri.YoyakuBooking.bookingDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cancelledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CancelledAt",
+            "rid": "ri.YoyakuBooking.cancelledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YoyakuBooking.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confirmedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ConfirmedAt",
+            "rid": "ri.YoyakuBooking.confirmedAt",
             "status": {
               "type": "active"
             },
@@ -1742,48 +2045,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "logSequence": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "LogSequence",
-            "rid": "ri.YoyakuBooking.logSequence",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "slotEnd": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SlotEnd",
-            "rid": "ri.YoyakuBooking.slotEnd",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "slotStart": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SlotStart",
-            "rid": "ri.YoyakuBooking.slotStart",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "state": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "State",
-            "rid": "ri.YoyakuBooking.state",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YoyakuBooking.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposedAt",
+            "rid": "ri.YoyakuBooking.proposedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YoyakuBooking.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.YoyakuBooking.status",
             "status": {
               "type": "active"
             },
@@ -1824,7 +2127,7 @@
     "YoyakuCalendar": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1832,6 +2135,14 @@
         }
       },
       "linkTypes": [
+        {
+          "apiName": "slots",
+          "cardinality": "MANY",
+          "displayName": "slots",
+          "linkTypeRid": "ri.YoyakuCalendar.calendar-has-slot.AvailabilitySlot",
+          "objectTypeApiName": "AvailabilitySlot",
+          "status": "ACTIVE"
+        },
         {
           "apiName": "events",
           "cardinality": "MANY",
@@ -1841,19 +2152,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "availabilitySlots",
-          "cardinality": "MANY",
-          "displayName": "availabilitySlots",
-          "linkTypeRid": "ri.YoyakuCalendar.calendar-has-availability.AvailabilitySlot",
-          "objectTypeApiName": "AvailabilitySlot",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yotei-yoyaku-booking-to-repository-anchor.YoyakuCalendar",
+          "objectTypeApiName": "gov.RepositoryAnchor",
           "status": "ACTIVE"
         },
         {
-          "apiName": "delegationGrants",
-          "cardinality": "MANY",
-          "displayName": "delegationGrants",
-          "linkTypeRid": "ri.YoyakuCalendar.calendar-delegates-to.DelegationGrant",
-          "objectTypeApiName": "DelegationGrant",
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yotei-yoyaku-booking-to-canonical-parent.YoyakuCalendar",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1861,7 +2174,7 @@
         "aliases": [],
         "apiName": "YoyakuCalendar",
         "datasources": [],
-        "description": "A calendar owned by a DID that holds events and bookings for a specific venue or service.",
+        "description": "A calendar definition stored in KV under the calendar:<did> key, governing which events and bookings may be created for a given DID identity.",
         "displayName": "Reservation Calendar",
         "icon": {
           "color": "#2D72D2",
@@ -1877,6 +2190,18 @@
             },
             "displayName": "CalendarDid",
             "rid": "ri.YoyakuCalendar.calendarDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YoyakuCalendar.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1967,6 +2292,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YoyakuCalendar.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YoyakuCalendar.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "timezone": {
             "dataType": {
               "type": "string"
@@ -2013,7 +2362,7 @@
     "YoyakuEvent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2029,23 +2378,14 @@
           "linkTypeRid": "ri.YoyakuCalendar.calendar-has-event.YoyakuEvent",
           "objectTypeApiName": "YoyakuCalendar",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "event",
-          "cardinality": "ONE",
-          "displayName": "event",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.YoyakuBooking.booking-for-event.YoyakuEvent",
-          "objectTypeApiName": "YoyakuBooking",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "YoyakuEvent",
         "datasources": [],
-        "description": "An event on a calendar that may have attendees and RSVP status.",
-        "displayName": "Scheduled Event",
+        "description": "A scheduled event on a calendar that may have associated bookings, modeled after the calendar event/attendee/RSVP structure from the shared calendar library.",
+        "displayName": "Reservation Event",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -2054,24 +2394,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "attendeeCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.YoyakuEvent.createdAt",
+            "displayName": "AttendeeCount",
+            "rid": "ri.YoyakuEvent.attendeeCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "description": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Description",
-            "rid": "ri.YoyakuEvent.description",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.YoyakuEvent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.YoyakuEvent.createdAt",
             "status": {
               "type": "active"
             },
@@ -2090,24 +2442,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "endAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EndAt",
-            "rid": "ri.YoyakuEvent.endAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "entityId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "EntityId",
             "rid": "ri.YoyakuEvent.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventEnd": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EventEnd",
+            "rid": "ri.YoyakuEvent.eventEnd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventStart": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EventStart",
+            "rid": "ri.YoyakuEvent.eventStart",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "eventTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventTitle",
+            "rid": "ri.YoyakuEvent.eventTitle",
             "status": {
               "type": "active"
             },
@@ -2138,48 +2514,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "icalUid": {
+          "isRecurring": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IcalUid",
-            "rid": "ri.YoyakuEvent.icalUid",
+            "displayName": "IsRecurring",
+            "rid": "ri.YoyakuEvent.isRecurring",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartAt",
-            "rid": "ri.YoyakuEvent.startAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.YoyakuEvent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.YoyakuEvent.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "title": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Title",
-            "rid": "ri.YoyakuEvent.title",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.YoyakuEvent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2216,54 +2580,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yoteiYoyakuBookingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yoteiYoyakuBookingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yotei-yoyaku-booking-to-repository-anchor.YoyakuCalendar",
+          "objectTypeApiName": "YoyakuCalendar",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yoteiYoyakuBookingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yoteiYoyakuBookingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yotei-yoyaku-booking-to-canonical-parent.YoyakuCalendar",
+          "objectTypeApiName": "YoyakuCalendar",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYotei",
-    "description": "Domain ontology for the yotei reservation system covering calendars, events, bookings, availability, and seat management within the itonami fleet platform.",
+    "description": "Domain ontology for the itonami yotei reservation system, modeling calendars, bookings, availability slots, seat assignments, and delegation grants across a fleet-dispatched Cloudflare Worker applicat",
     "displayName": "Yotei Reservation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yotei-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

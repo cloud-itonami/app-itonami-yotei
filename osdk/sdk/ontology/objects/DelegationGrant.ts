@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { YoyakuCalendar } from './YoyakuCalendar.js';
+import type { YoyakuBooking } from './YoyakuBooking.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace DelegationGrant {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'delegateDid'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'expiresAt'
     | 'governanceStatus'
-    | 'granteeDid'
+    | 'grantedAt'
     | 'grantorDid'
     | 'isActive'
-    | 'scope'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly calendar: $SingleLinkAccessor<YoyakuCalendar>;
+    readonly booking: $SingleLinkAccessor<YoyakuBooking>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DelegateDid'
+     */
+    readonly delegateDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +89,9 @@ export namespace DelegationGrant {
     /**
      *   property status: active
      *
-     *   display name: 'GranteeDid'
+     *   display name: 'GrantedAt'
      */
-    readonly granteeDid: $PropType['string'] | undefined;
+    readonly grantedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +107,15 @@ export namespace DelegationGrant {
     /**
      *   property status: active
      *
-     *   display name: 'Scope'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scope: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface DelegationGrant extends $ObjectTypeDefinition {
     strictProps: DelegationGrant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DelegationGrant';
-    description: 'A permission grant allowing one DID to act on behalf of another for calendar operations.';
+    description: 'An authorization record granting a delegate the ability to act on behalf of the grantor for booking operations, managed by delegation.kotoba.';
     displayName: 'Delegation Grant';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface DelegationGrant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      calendar: $ObjectMetadata.Link<YoyakuCalendar, false>;
+      booking: $ObjectMetadata.Link<YoyakuBooking, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface DelegationGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DelegateDid'
+       */
+      delegateDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +230,9 @@ export interface DelegationGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GranteeDid'
+       *   display name: 'GrantedAt'
        */
-      granteeDid: $PropertyDef<'string', 'nullable', 'single'>;
+      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +248,15 @@ export interface DelegationGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Scope'
+       *   display name: 'OntologyVerificationState'
        */
-      scope: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
